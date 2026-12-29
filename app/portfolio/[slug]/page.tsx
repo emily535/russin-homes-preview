@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AwardRecognition } from "@/components/AwardRecognition";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { FinalCTA } from "@/components/FinalCTA";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { KeyFeatures, PropertyGallery, VideoLightbox } from "@/components/PropertyDetails";
@@ -16,6 +17,7 @@ import {
   PRIVATE_TOURS_ENABLED,
   currentOpportunities,
   isClosed,
+  locations,
   publishedProjects,
   site,
 } from "@/data/site";
@@ -251,6 +253,51 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         ) : null;
+      })()}
+      {(() => {
+        const town = p.city?.split(",")[0];
+        const townEntry = Object.entries(locations).find(([, loc]) => loc.name === town);
+        const links = [
+          ...(townEntry
+            ? [
+                {
+                  href: `/locations/${townEntry[0]}`,
+                  label: `Custom homes in ${townEntry[1].name}`,
+                  detail: `More Russin Homes in ${townEntry[1].name}, North Carolina.`,
+                },
+              ]
+            : []),
+          ...(p.community === "Hidden Lake"
+            ? [
+                {
+                  href: "/communities/hidden-lake",
+                  label: "About the Hidden Lake community",
+                  detail: "A gated community on a private 75-acre lake in Youngsville.",
+                },
+              ]
+            : []),
+          {
+            href: "/opportunities",
+            label: "Homes and homesites available now",
+            detail: "Move-in ready homes and presale homesites.",
+          },
+          ...(p.awards?.length
+            ? [
+                {
+                  href: "/parade-of-homes",
+                  label: "Parade of Homes recognition",
+                  detail: "Five years of Parade of Homes awards.",
+                },
+              ]
+            : []),
+        ];
+        return (
+          <ExploreLinks
+            eyebrow="Keep exploring"
+            heading={`Around ${town || "the Triangle"}.`}
+            links={links}
+          />
+        );
       })()}
       <FinalCTA />
       <StructuredData

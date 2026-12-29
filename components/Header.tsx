@@ -95,6 +95,9 @@ export function Header() {
             <Link href="/locations/youngsville" onClick={closeAll}>
               Youngsville
             </Link>
+            <Link href="/communities/hidden-lake" onClick={closeAll}>
+              Hidden Lake
+            </Link>
             <Link href="/locations/wake-forest" onClick={closeAll}>
               Wake Forest
             </Link>

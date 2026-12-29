@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { FinalCTA } from "@/components/FinalCTA";
 import { HomesiteFilters } from "@/components/HomesiteFilters";
 import { SectionHeader } from "@/components/SectionHeader";
 import { pageMetadata } from "@/data/metadata";
-import { assets } from "@/data/site";
+import { assets, locations } from "@/data/site";
 import { Breadcrumb } from "@/components/Breadcrumb";
 export const metadata: Metadata = pageMetadata(
   "Homes for Sale & Presale Opportunities | Russin Homes",
@@ -48,6 +49,22 @@ export default function OpportunitiesPage() {
           <p>Two exceptional homes. Created with a purpose. Designed for life.</p>
         </article>
       </section>
+      <ExploreLinks
+        eyebrow="Where we build"
+        heading="See each community up close."
+        links={[
+          {
+            href: "/communities/hidden-lake",
+            label: "Hidden Lake, Youngsville",
+            detail: "Gated lake community. Two presale homesites.",
+          },
+          ...Object.entries(locations).map(([slug, loc]) => ({
+            href: `/locations/${slug}`,
+            label: `Custom homes in ${loc.name}`,
+            detail: loc.eyebrow,
+          })),
+        ]}
+      />
       <FinalCTA />
     </main>
   );

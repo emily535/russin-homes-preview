@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { FinalCTA } from "@/components/FinalCTA";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -203,6 +204,32 @@ export default function HiddenLakePage() {
             acceptedAnswer: { "@type": "Answer", text: item.a },
           })),
         }}
+      />
+      <ExploreLinks
+        eyebrow="Also in Youngsville"
+        heading="More ways to buy a Russin home."
+        links={[
+          {
+            href: "/locations/youngsville",
+            label: "Custom homes in Youngsville",
+            detail: "Move-in ready homes in Silverleaf and presale homesites in Hidden Lake.",
+          },
+          {
+            href: "/portfolio/1123-dovefield-lane",
+            label: "Sitting Pretty, 2026 Parade Bronze",
+            detail: "Finished and move-in ready in Silverleaf.",
+          },
+          {
+            href: "/opportunities",
+            label: "Every home and homesite available now",
+            detail: "Compare move-in ready homes and presales side by side.",
+          },
+          {
+            href: "/locations/wake-forest",
+            label: "Custom homes in Wake Forest",
+            detail: "Acre homesites with no HOA on Thompson Mill Road.",
+          },
+        ]}
       />
       <FinalCTA />
     </main>

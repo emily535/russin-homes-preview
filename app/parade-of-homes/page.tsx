@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
 import { AwardMedal } from "@/components/AwardMedal";
 import { AwardRecognition } from "@/components/AwardRecognition";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { awardLabel } from "@/components/PropertyMarks";
 import { StructuredData } from "@/components/StructuredData";
 import { pageMetadata } from "@/data/metadata";
@@ -154,6 +155,27 @@ export default function ParadePage() {
           <AwardMedal year={2026} level="Bronze" />
         </div>
       </section>
+      <ExploreLinks
+        eyebrow="After the Parade"
+        heading="Where to go next."
+        links={[
+          {
+            href: "/locations/youngsville",
+            label: "Custom homes in Youngsville",
+            detail: "Both 2026 Parade homes are in Silverleaf, Youngsville.",
+          },
+          {
+            href: "/communities/hidden-lake",
+            label: "Hidden Lake presale homesites",
+            detail: "Build next on a private 75-acre lake.",
+          },
+          {
+            href: "/opportunities",
+            label: "Every home and homesite available now",
+            detail: "Move-in ready homes and presales.",
+          },
+        ]}
+      />
       <section className="final-cta">
         <p className="eyebrow">Still touring</p>
         <h2>Talk to the builder, not a sales office.</h2>

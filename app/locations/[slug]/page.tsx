@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { FinalCTA } from "@/components/FinalCTA";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -187,6 +188,42 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           />
         </section>
       )}
+      <ExploreLinks
+        eyebrow="Also from Russin Homes"
+        heading="Explore nearby."
+        links={[
+          ...Object.entries(locations)
+            .filter(([s]) => s !== slug)
+            .map(([s, loc]) => ({
+              href: `/locations/${s}`,
+              label: `Custom homes in ${loc.name}`,
+              detail: loc.eyebrow,
+            })),
+          ...(slug !== "youngsville"
+            ? [
+                {
+                  href: "/communities/hidden-lake",
+                  label: "Hidden Lake, Youngsville",
+                  detail: "Presale homesites on a private 75-acre lake.",
+                },
+              ]
+            : []),
+          {
+            href: "/opportunities",
+            label: "Homes and homesites available now",
+            detail: "Move-in ready homes and presale homesites in one place.",
+          },
+          ...(slug === "youngsville"
+            ? [
+                {
+                  href: "/parade-of-homes",
+                  label: "2026 Parade of Homes",
+                  detail: "Bronze winner Sitting Pretty, in Silverleaf.",
+                },
+              ]
+            : []),
+        ]}
+      />
       <FinalCTA />
     </main>
   );

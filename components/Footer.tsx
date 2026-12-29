@@ -28,6 +28,7 @@ export function Footer() {
               Custom homes in {loc.name}
             </Link>
           ))}
+          <Link href="/communities/hidden-lake">Hidden Lake community</Link>
         </div>
         <div>
           <h2>Available Homes</h2>
