@@ -11,7 +11,7 @@ import { pageMetadata } from "@/data/metadata";
 import { assets, HOME_HERO_WORDS, isClosed, locations, projects } from "@/data/site";
 
 export const metadata: Metadata = pageMetadata(
-  "Russin Homes | Custom Homes in Youngsville, Wake Forest & Raleigh",
+  "Custom Home Builder in Youngsville & Wake Forest, NC | Russin Homes",
   "Explore Russin Homes projects, featured homes, and presale homesites in Youngsville and Wake Forest. Talk with Jeremy about a home in the Raleigh area.",
   "/",
 );
@@ -29,7 +29,7 @@ export default function HomePage() {
               <span key={word}>{word}</span>
             ))}
           </h1>
-          <p>Custom homes across Youngsville, Wake Forest, and the surrounding areas.</p>
+          <p>Award-winning custom home builder in Youngsville, Wake Forest, and Raleigh, NC.</p>
           <div className="button-row">
             <Link className="button button-light" href="/opportunities">
               View Available Homes

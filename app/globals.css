@@ -2458,3 +2458,67 @@ h2 {
     transition: none !important;
   }
 }
+
+.faq-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+}
+.faq-list article {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.faq-list h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.faq-list p {
+  margin: 0;
+  color: var(--muted);
+}
+.faq-section .button-row {
+  margin-top: 36px;
+}
+.compare-wrap {
+  margin-top: 48px;
+  overflow-x: auto;
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.compare-table th,
+.compare-table td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.compare-table thead th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.compare-table tbody th {
+  width: 22%;
+  font-weight: 700;
+}
+.compare-note {
+  margin: 18px 0 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .faq-list {
+    grid-template-columns: 1fr;
+  }
+  .compare-table {
+    font-size: 14px;
+  }
+}

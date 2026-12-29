@@ -934,35 +934,116 @@ export const assets = {
   aboutPortrait: "/images/russin-homes/jeremy-and-patty-russin.jpg",
 } as const;
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
-export const locations = {
+export type LocationFaq = { q: string; a: string };
+export type Location = {
+  name: string;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  detail: string;
+  body: readonly string[];
+  image: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  storyHeading?: string;
+  faq?: readonly LocationFaq[];
+};
+export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Location> = {
   youngsville: {
     name: "Youngsville",
     eyebrow: "Franklin County",
-    title: "Custom homes shaped for life in Youngsville.",
-    copy: "Russin Homes builds in established communities and on selected homesites across Youngsville.",
+    seoTitle: "Custom Home Builder in Youngsville, NC | Russin Homes",
+    seoDescription:
+      "Custom home builder in Youngsville, NC. Move-in ready homes in Silverleaf, presale homesites in Hidden Lake, and completed homes in East Woods of Patterson.",
+    title: "Custom home builder in Youngsville, NC.",
+    copy: "Move-in ready homes in Silverleaf, waterfront presale homesites in Hidden Lake, and completed homes in East Woods of Patterson. Jeremy Russin is directly involved in every one.",
+    storyHeading: "Building in Youngsville right now.",
     detail:
-      "Current Youngsville work includes two move-in ready homes, two Hidden Lake presale opportunities, and completed residences in East Woods of Patterson that show the range of our work.",
-    body: [],
+      "Russin Homes builds custom homes in Youngsville, in Franklin County, North Carolina. Right now there are two move-in ready homes on Dovefield Lane in Silverleaf, offered at $965,000 and $1,025,000, and two presale homesites in Hidden Lake, a gated community on a private 75-acre lake, with current plans from $1,750,000.",
+    body: [
+      "Silverleaf is an established Youngsville neighborhood, and it's where Russin Homes built both of its 2026 Parade of Homes entries, side by side on Dovefield Lane. Sitting Pretty at 1123 Dovefield Lane won Bronze at the 2026 Parade of Homes. It has 4 bedrooms, 4.5 baths, and 3,352 square feet on about 0.92 acre, offered at $965,000. For-Evergreen at 1121 Dovefield Lane has a first-floor primary suite, a dedicated office, and a bonus room with a bar, with 4 bedrooms, 4 baths, and 3,515 square feet, offered at $1,025,000. Both are finished and ready to tour.",
+      "In Hidden Lake, a gated community built around a private 75-acre lake, Russin Homes has two presale homesites: Homesite 22 at 315 Hidden Lake Drive, about 3.21 acres with a water view, and Homesite 75 at 163 Forest Bridge Road, about 1.36 acres on the water. Construction has not started on either, so you can talk through the plan with Jeremy before anything is built.",
+      "In East Woods of Patterson, completed Russin Homes residences include 108, 203, and 205 Red Cardinal Court and 303 Black Swan Drive. 205 Red Cardinal Court won Silver and Best Kitchen at the 2025 Parade of Homes and closed in November 2026.",
+      "Youngsville is in Franklin County, just north of Wake Forest. Russin Homes is a member of the Franklin County Home Builders Association and has been recognized at the Parade of Homes in 2020, 2022, 2024, 2025, and 2026.",
+    ],
+    faq: [
+      {
+        q: "Who builds custom homes in Youngsville, NC?",
+        a: "Russin Homes builds custom homes in Youngsville, with homes in Silverleaf, East Woods of Patterson, and Hidden Lake. Owner Jeremy Russin has built in the Triangle since 2004, holds NC General Contractor License #80218, and is directly involved in every home.",
+      },
+      {
+        q: "Are there move-in ready new construction homes in Youngsville?",
+        a: "Yes. Russin Homes has two finished homes on Dovefield Lane in Silverleaf: 1123 Dovefield Lane, offered at $965,000, and 1121 Dovefield Lane, offered at $1,025,000. Both are available for private tours with Jeremy.",
+      },
+      {
+        q: "Can I build a waterfront home in Youngsville?",
+        a: "Yes. In Hidden Lake, Russin Homes has Homesite 75 at 163 Forest Bridge Road, about 1.36 acres on the water, and Homesite 22 at 315 Hidden Lake Drive, about 3.21 acres with a water view. Current presale plans start at $1,750,000, subject to change based on specifications and finished square footage.",
+      },
+      {
+        q: "Does Russin Homes build in Franklin County?",
+        a: "Yes. Youngsville is in Franklin County, and Russin Homes is a member of the Franklin County Home Builders Association. Its 2026 Franklin County Parade of Homes entry was For-Evergreen at 1121 Dovefield Lane.",
+      },
+      {
+        q: "Can I tour a finished Russin home in Youngsville?",
+        a: "Yes. Request a private tour and Jeremy will walk you through a finished home himself, without the crowd of an open house.",
+      },
+    ],
     image: bySlug("203-red-cardinal-court").heroImage!,
   },
   "wake-forest": {
     name: "Wake Forest",
     eyebrow: "Wake and Franklin counties",
-    title: "Direct builder involvement in Wake Forest.",
-    copy: "Russin Homes brings personal oversight to selected custom builds and presale opportunities around Wake Forest.",
+    seoTitle: "Custom Home Builder in Wake Forest, NC | Russin Homes",
+    seoDescription:
+      "Custom home builder in Wake Forest, NC. Two presale homesites on Thompson Mill Road, about 1.1 acres each with no HOA, plus completed homes in Prescott.",
+    title: "Custom home builder in Wake Forest, NC.",
+    copy: "New custom homes on about an acre with no HOA, with Jeremy Russin directly involved in every home.",
+    storyHeading: "Building in Wake Forest right now.",
     detail:
-      "Two Thompson Mill presale homesites are currently offered with proposed plans. Completed Russin Homes residences in Prescott show our nearby work.",
+      "Russin Homes is a custom home builder serving Wake Forest, North Carolina. Two presale homesites on Thompson Mill Road are available now, each about 1.1 acres, pool-ready, with no HOA and current plans from $1,300,000. Completed Russin Homes residences in Prescott show the work nearby.",
     body: [
       "Russin Homes has two presale homesites on Thompson Mill Road in Wake Forest, Lot 1 and Lot 2. Each is about 1.1 acres, pool-ready, with no HOA. The Willowbrook at 7613 Thompson Mill Road and The Ashford at 7609 Thompson Mill Road both start from a McMillan Design floor plan, with current plans from $1,300,000, and you are welcome to bring your own plan instead.",
       "The Willowbrook puts the primary suite, a study, and a guest suite on the first floor, with a walk-in pantry and scullery off the kitchen. The Ashford adds a three-car garage with one oversized 12 by 25 foot bay for a boat.",
       'Russin Homes builds in Wake Forest the same way it builds everywhere: Jeremy Russin is directly involved in every home. One Wake Forest homeowner, a retired general contractor, wrote in his review: "Being a retired General contractor myself I could easily recognize the quality of this home."',
+      "In Prescott, 6033 Prescott Pond Drive was finished in February 2022. It has 5 bedrooms, 4.5 baths, and about 3,352 square feet on a 0.97-acre lot with a pond view, with a coffered dining room ceiling, wide-plank wood floors, and a screened porch.",
+      "Because both Thompson Mill homesites are presales, construction has not started, and you can talk through the plan with Jeremy before anything is built. A new Russin Homes build typically takes around six to seven months once construction starts. Want to see the finish quality first? Jeremy can walk you through a finished Russin home nearby in Youngsville.",
+    ],
+    faq: [
+      {
+        q: "Who builds custom homes in Wake Forest, NC?",
+        a: "Russin Homes builds custom homes in Wake Forest, with completed homes in Prescott and two presale homesites on Thompson Mill Road. Owner Jeremy Russin has built in the Triangle since 2004 and is directly involved in every home.",
+      },
+      {
+        q: "Can I build a new home on acreage in Wake Forest with no HOA?",
+        a: "Yes. Russin Homes has two presale homesites on Thompson Mill Road, each about 1.1 acres, pool-ready, with no HOA.",
+      },
+      {
+        q: "How much does a new Russin Homes custom home in Wake Forest cost?",
+        a: "Current plans on Thompson Mill Road start at $1,300,000. Pricing is subject to change based on specifications and finished square footage.",
+      },
+      {
+        q: "Can I bring my own floor plan?",
+        a: "Yes. Both Thompson Mill homesites start from a McMillan Design floor plan, and you are welcome to bring your own plan instead.",
+      },
+      {
+        q: "How long does it take to build?",
+        a: "A new Russin Homes build typically takes around six to seven months once construction starts.",
+      },
+      {
+        q: "Can I build in Wake Forest if I live out of state?",
+        a: "Yes. Russin Homes has built for families who lived out of state during construction. Jeremy keeps buyers informed with regular updates, photos, and clear next steps.",
+      },
     ],
     image: bySlug("6504-prescott-shore-drive").heroImage!,
   },
   raleigh: {
     name: "Raleigh",
     eyebrow: "Wake County",
-    title: "A focused approach to building in Raleigh.",
+    seoTitle: "Build on Your Lot in Raleigh, NC | Custom Home Builder | Russin Homes",
+    seoDescription:
+      "Own a lot in Raleigh? Russin Homes builds custom homes on your homesite, from your plan or a McMillan Design plan. Licensed NC builder since 2004.",
+    title: "Build a custom home on your lot in Raleigh.",
+    storyHeading: "Start with the homesite.",
     copy: "Russin Homes considers Raleigh projects where the homesite, goals, and timing align.",
     detail:
       "No Raleigh inventory is currently advertised. Start with a direct conversation about your site and plans.",
@@ -973,7 +1054,7 @@ export const locations = {
     ],
     image: bySlug("108-red-cardinal-court").heroImage!,
   },
-} as const;
+};
 export const routes = [
   "/",
   "/portfolio",
@@ -984,6 +1065,7 @@ export const routes = [
   "/locations/youngsville",
   "/locations/wake-forest",
   "/locations/raleigh",
+  "/communities/hidden-lake",
   "/build-updates",
   // /private-tour is noindex, so it stays out of the sitemap.
   ...publishedProjects.map(
