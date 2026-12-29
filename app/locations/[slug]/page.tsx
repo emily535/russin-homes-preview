@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { FinalCTA } from "@/components/FinalCTA";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
+import { StructuredData } from "@/components/StructuredData";
 import { pageMetadata } from "@/data/metadata";
 import { assets, locations, projects } from "@/data/site";
 
@@ -23,8 +24,9 @@ export async function generateMetadata({
   const location = locations[slug as LocationSlug];
   if (!location) return {};
   return pageMetadata(
-    `Custom Home Builder in ${location.name}, NC | Russin Homes`,
-    `Explore Russin Homes custom building in ${location.name}, North Carolina, with direct builder involvement from Jeremy Russin.`,
+    location.seoTitle ?? `Custom Home Builder in ${location.name}, NC | Russin Homes`,
+    location.seoDescription ??
+      `Explore Russin Homes custom building in ${location.name}, North Carolina, with direct builder involvement from Jeremy Russin.`,
     `/locations/${slug}`,
   );
 }
@@ -61,7 +63,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       <section className="story section">
         <div>
           <p className="eyebrow">Building in {location.name}</p>
-          <h2>A focused approach to place and project.</h2>
+          <h2>{location.storyHeading ?? "A focused approach to place and project."}</h2>
         </div>
         <div>
           <p>{location.detail}</p>
@@ -76,6 +78,26 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               Discuss a potential build <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
+          {slug === "youngsville" && (
+            <div className="button-row">
+              <Link className="text-link" href="/communities/hidden-lake">
+                Explore Hidden Lake <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <Link className="text-link" href="/private-tour">
+                Book a private tour <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
+          )}
+          {slug === "wake-forest" && (
+            <div className="button-row">
+              <Link className="text-link" href="/opportunities/7613-thompson-mill-road">
+                See the Thompson Mill homesites <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <Link className="text-link" href="/private-tour">
+                Book a private tour <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
+          )}
         </div>
       </section>
       {local.length ? (
@@ -136,6 +158,33 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               <ProjectCard key={homesite.slug} project={homesite} />
             ))}
           </div>
+        </section>
+      )}
+      {location.faq && location.faq.length > 0 && (
+        <section className="section section-rule faq-section">
+          <div className="section-heading">
+            <p className="eyebrow">{location.name} FAQ</p>
+            <h2>Questions buyers ask.</h2>
+          </div>
+          <div className="faq-list">
+            {location.faq.map((item) => (
+              <article key={item.q}>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </article>
+            ))}
+          </div>
+          <StructuredData
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: location.faq.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            }}
+          />
         </section>
       )}
       <FinalCTA />

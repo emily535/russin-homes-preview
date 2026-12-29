@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AwardRecognition } from "@/components/AwardRecognition";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -182,6 +183,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p>
               Two stunning presale opportunities. One beautiful community. And the opportunity to
               make your dream home a reality.
+            </p>
+          )}
+          {p.community === "Hidden Lake" && (
+            <p>
+              <Link className="text-link" href="/communities/hidden-lake">
+                About the Hidden Lake community <ArrowRight aria-hidden="true" size={16} />
+              </Link>
             </p>
           )}
         </section>
