@@ -37,7 +37,9 @@ export default function AboutPage() {
           </p>
           <p>
             Jeremy Russin is the builder behind Russin Homes, a locally owned, family-owned custom
-            homebuilding business serving Youngsville, Wake Forest, and Raleigh, North Carolina.
+            homebuilding business serving <Link href="/locations/youngsville">Youngsville</Link>,{" "}
+            <Link href="/locations/wake-forest">Wake Forest</Link>, and{" "}
+            <Link href="/locations/raleigh">Raleigh</Link>, North Carolina.
           </p>
           <p>
             He has been building new homes in the Triangle and surrounding areas since 2004. With

@@ -2522,3 +2522,40 @@ h2 {
     font-size: 14px;
   }
 }
+.explore-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 32px;
+}
+.explore-list li {
+  border-top: 1px solid var(--line);
+}
+.explore-list a {
+  display: grid;
+  gap: 4px;
+  padding: 18px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.explore-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.explore-label svg {
+  transition: transform 0.2s;
+  color: var(--gold);
+}
+.explore-list a:hover .explore-label svg,
+.explore-list a:focus-visible .explore-label svg {
+  transform: translateX(4px);
+}
+.explore-detail {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}

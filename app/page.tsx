@@ -148,6 +148,12 @@ export default function HomePage() {
               <ArrowRight aria-hidden="true" size={20} />
             </Link>
           ))}
+          <Link href="/communities/hidden-lake">
+            <span>0{Object.keys(locations).length + 1}</span>
+            <h3>Hidden Lake</h3>
+            <p>Lake community, Youngsville</p>
+            <ArrowRight aria-hidden="true" size={20} />
+          </Link>
         </div>
       </section>
       <Credentials />
