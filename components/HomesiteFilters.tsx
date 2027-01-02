@@ -38,7 +38,7 @@ export function HomesiteFilters() {
       </p>
       <div className="project-grid filtered-projects">
         {shown.map((p) => (
-          <ProjectCard project={p} key={p.slug} />
+          <ProjectCard project={p} key={p.slug} showLivingLink />
         ))}
       </div>
     </>

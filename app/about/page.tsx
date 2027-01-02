@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PageHero } from "@/components/PageHero";
 import { Credentials } from "@/components/Credentials";
 import { StructuredData } from "@/components/StructuredData";
 import { pageMetadata } from "@/data/metadata";
@@ -16,13 +15,29 @@ export const metadata: Metadata = pageMetadata(
 export default function AboutPage() {
   return (
     <main>
-      <PageHero
-        eyebrow="About Russin Homes"
-        title="Meet Jeremy Russin."
-        copy="A local, family owned business with 20 years of experience in residential new home construction."
-        imageSrc={assets.detailTwo}
-        imageAlt="Craft detail in a Russin Homes residence"
-      />
+      <section className="about-hero">
+        <div className="about-hero-inner">
+          <div className="about-hero-heading">
+            <p className="eyebrow">About Russin Homes</p>
+            <h1>Meet Jeremy Russin.</h1>
+          </div>
+          <figure className="about-portrait">
+            <Image
+              src={assets.aboutPortrait}
+              alt="Jeremy Russin and his wife, Patty, at the beach."
+              width={516}
+              height={728}
+              sizes="(max-width: 700px) calc(100vw - 44px), 380px"
+              priority
+            />
+            <figcaption>Jeremy and Patty Russin.</figcaption>
+          </figure>
+          <p className="about-hero-copy">
+            A local, family owned business with 20 years of experience in residential new home
+            construction.
+          </p>
+        </div>
+      </section>
       <div className="crumb-wrap">
         <Breadcrumb visuallyHidden items={[{ label: "Home", href: "/" }, { label: "About" }]} />
       </div>
@@ -47,17 +62,6 @@ export default function AboutPage() {
             awards, Jeremy brings a background in both construction and purchasing to his work.
           </p>
         </div>
-        <figure className="about-portrait">
-          <Image
-            src={assets.aboutPortrait}
-            alt="Jeremy Russin and his wife, Patty, at the beach."
-            width={516}
-            height={728}
-            sizes="(max-width: 700px) calc(100vw - 44px), 380px"
-            priority
-          />
-          <figcaption>Jeremy and Patty Russin.</figcaption>
-        </figure>
       </section>
       <section className="about-sections section">
         <article>

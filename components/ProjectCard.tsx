@@ -1,16 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { isClosed, projectHref, type Project } from "@/data/site";
+import { isClosed, livingLink, projectHref, type Project } from "@/data/site";
 import { MediaPlaceholder } from "./MediaPlaceholder";
 import { PropertyMarks } from "./PropertyMarks";
 export function ProjectCard({
   project,
   paradeDetails,
+  showLivingLink = false,
 }: {
   project: Project;
   paradeDetails?: React.ReactNode;
+  showLivingLink?: boolean;
 }) {
   const href = projectHref(project);
+  const living = showLivingLink ? livingLink(project) : undefined;
   const specs = project.bedrooms && project.bathrooms && project.squareFeet;
   // The name gets its own line only when the address is the heading.
   const homeName = project.address ? project.planName : undefined;
@@ -66,6 +69,13 @@ export function ProjectCard({
               Inquire
             </Link>
           </div>
+        )}
+        {living && (
+          <p className="community-link">
+            <Link className="text-link" href={living.href}>
+              What it&apos;s like to live in {living.name}
+            </Link>
+          </p>
         )}
         {(project.category === "completed" || isClosed(project)) && (
           <Link className="text-link" href={href}>

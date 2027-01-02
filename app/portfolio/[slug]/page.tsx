@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AwardRecognition } from "@/components/AwardRecognition";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -20,6 +19,7 @@ import {
   locations,
   publishedProjects,
   site,
+  livingLink,
 } from "@/data/site";
 // "Youngsville, NC 27596" -> structured PostalAddress. Without a city, no locality is guessed.
 function residenceAddress(street: string | undefined, city: string | undefined) {
@@ -59,6 +59,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = publishedProjects.find((x) => x.slug === slug);
   if (!p) notFound();
+  const living = livingLink(p);
   const title = p.planName || p.address || `${p.community} ${p.lot}`;
   const facts = [
     p.bedrooms && ["Bedrooms", p.bedrooms],
@@ -187,13 +188,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               make your dream home a reality.
             </p>
           )}
-          {p.community === "Hidden Lake" && (
+        </section>
+      )}
+      {living && (
+        <section className="section section-rule living-band">
+          <div className="section-heading">
+            <p className="eyebrow">Life in {living.name}</p>
+            <h2>See what it&apos;s like to live here.</h2>
             <p>
-              <Link className="text-link" href="/communities/hidden-lake">
-                About the Hidden Lake community <ArrowRight aria-hidden="true" size={16} />
-              </Link>
+              Restaurants, parks, schools and the real commute, with live drive times in Google
+              Maps.
             </p>
-          )}
+          </div>
+          <Link className="button button-dark" href={living.href}>
+            What it&apos;s like to live in {living.name}
+          </Link>
         </section>
       )}
       <KeyFeatures project={p} />
