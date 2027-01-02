@@ -62,7 +62,7 @@ const faq = [
   },
   {
     q: "How long does a new build take?",
-    a: "A new Russin Homes build typically takes around six to seven months once construction starts.",
+    a: "A new Russin Homes build typically takes 6 to 12 months once construction starts, depending on the size of the floor plan.",
   },
 ];
 

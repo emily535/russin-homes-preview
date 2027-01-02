@@ -980,6 +980,10 @@ export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Locati
         a: "Yes. In Hidden Lake, Russin Homes has Homesite 75 at 163 Forest Bridge Road, about 1.36 acres on the water, and Homesite 22 at 315 Hidden Lake Drive, about 3.21 acres with a water view. Current presale plans start at $1,750,000, subject to change based on specifications and finished square footage.",
       },
       {
+        q: "How long does it take to build a custom home in Youngsville?",
+        a: "A new Russin Homes build typically takes 6 to 12 months once construction starts, depending on the size of the floor plan.",
+      },
+      {
         q: "Does Russin Homes build in Franklin County?",
         a: "Yes. Youngsville is in Franklin County, and Russin Homes is a member of the Franklin County Home Builders Association. Its 2026 Franklin County Parade of Homes entry was For-Evergreen at 1121 Dovefield Lane.",
       },
@@ -1006,7 +1010,7 @@ export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Locati
       "The Willowbrook puts the primary suite, a study, and a guest suite on the first floor, with a walk-in pantry and scullery off the kitchen. The Ashford adds a three-car garage with one oversized 12 by 25 foot bay for a boat.",
       'Russin Homes builds in Wake Forest the same way it builds everywhere: Jeremy Russin is directly involved in every home. One Wake Forest homeowner, a retired general contractor, wrote in his review: "Being a retired General contractor myself I could easily recognize the quality of this home."',
       "In Prescott, 6033 Prescott Pond Drive was finished in February 2022. It has 5 bedrooms, 4.5 baths, and about 3,352 square feet on a 0.97-acre lot with a pond view, with a coffered dining room ceiling, wide-plank wood floors, and a screened porch.",
-      "Because both Thompson Mill homesites are presales, construction has not started, and you can talk through the plan with Jeremy before anything is built. A new Russin Homes build typically takes around six to seven months once construction starts. Want to see the finish quality first? Jeremy can walk you through a finished Russin home nearby in Youngsville.",
+      "Because both Thompson Mill homesites are presales, construction has not started, and you can talk through the plan with Jeremy before anything is built. A new Russin Homes build typically takes 6 to 12 months once construction starts, depending on the size of the floor plan. Want to see the finish quality first? Jeremy can walk you through a finished Russin home nearby in Youngsville.",
     ],
     faq: [
       {
@@ -1027,7 +1031,7 @@ export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Locati
       },
       {
         q: "How long does it take to build?",
-        a: "A new Russin Homes build typically takes around six to seven months once construction starts.",
+        a: "A new Russin Homes build typically takes 6 to 12 months once construction starts, depending on the size of the floor plan.",
       },
       {
         q: "Can I build in Wake Forest if I live out of state?",
