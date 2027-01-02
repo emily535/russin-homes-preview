@@ -1928,7 +1928,10 @@ fieldset.field {
     grid-template-columns: 1fr 1fr;
   }
   .story,
-  .project-story,
+  .project-story {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
   .about-portrait {
     max-width: 360px;
   }
