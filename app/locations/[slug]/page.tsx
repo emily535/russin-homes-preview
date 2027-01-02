@@ -6,9 +6,11 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ExploreLinks } from "@/components/ExploreLinks";
 import { FinalCTA } from "@/components/FinalCTA";
+import { LocalGuide, LocalStory } from "@/components/LocalGuide";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { StructuredData } from "@/components/StructuredData";
+import { localGuides } from "@/data/local-guides";
 import { pageMetadata } from "@/data/metadata";
 import { assets, locations, projects } from "@/data/site";
 
@@ -35,6 +37,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const location = locations[slug as LocationSlug];
   if (!location) notFound();
+  const guide = localGuides[slug as LocationSlug];
   const local = projects.filter(
     (project) =>
       project.city?.toLowerCase().startsWith(location.name.toLowerCase()) &&
@@ -61,7 +64,8 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           items={[{ label: "Home", href: "/" }, { label: location.name }]}
         />
       </div>
-      <section className="story section">
+      <LocalStory guide={guide} />
+      <section className="story section section-rule">
         <div>
           <p className="eyebrow">Building in {location.name}</p>
           <h2>{location.storyHeading ?? "A focused approach to place and project."}</h2>
@@ -161,6 +165,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
       )}
+      <LocalGuide guide={guide} />
       {location.faq && location.faq.length > 0 && (
         <section className="section section-rule faq-section">
           <div className="section-heading">

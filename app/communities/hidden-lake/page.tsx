@@ -4,9 +4,11 @@ import { ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ExploreLinks } from "@/components/ExploreLinks";
 import { FinalCTA } from "@/components/FinalCTA";
+import { LocalGuide, LocalStory } from "@/components/LocalGuide";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { StructuredData } from "@/components/StructuredData";
+import { localGuides } from "@/data/local-guides";
 import { pageMetadata } from "@/data/metadata";
 import { projects } from "@/data/site";
 
@@ -17,6 +19,8 @@ export const metadata: Metadata = pageMetadata(
 );
 
 const homesiteSlugs = ["315-hidden-lake-drive", "163-forest-bridge-road"];
+
+const guide = localGuides["hidden-lake"];
 
 const comparison: [string, string, string][] = [
   ["Address", "315 Hidden Lake Drive", "163 Forest Bridge Road"],
@@ -34,7 +38,7 @@ const comparison: [string, string, string][] = [
 const faq = [
   {
     q: "Where is Hidden Lake?",
-    a: "Hidden Lake is a gated community in Youngsville, North Carolina, north of Wake Forest.",
+    a: "Hidden Lake is a gated community in Youngsville, North Carolina, off Cedar Creek Road. Downtown Youngsville and downtown Franklinton are each about 9 minutes away, and downtown Wake Forest is about 16.",
   },
   {
     q: "How big is the lake?",
@@ -43,6 +47,18 @@ const faq = [
   {
     q: "What amenities does Hidden Lake have?",
     a: "Residents share a private clubhouse, a boathouse, a dock, and kayaks.",
+  },
+  {
+    q: "What schools serve Hidden Lake?",
+    a: "The current listing for 163 Forest Bridge Road shows Franklinton Elementary, Cedar Creek Middle and Franklinton High, all in Franklin County Schools. Assignments can change, so confirm with the district.",
+  },
+  {
+    q: "How long is the drive from Hidden Lake to Raleigh?",
+    a: "Downtown Raleigh is about 46 minutes with clear roads. Leaving at 7:30 on a weekday morning, Google Maps shows 45 minutes to 1 hour 40. RDU Airport is about 44 minutes with clear roads.",
+  },
+  {
+    q: "Where do you eat and shop near Hidden Lake?",
+    a: "Downtown Franklinton has seafood, a steakhouse, tacos and a brewery about 9 minutes away. Downtown Youngsville has a deli and an ice cream shop about 9 minutes the other way. The closest full grocery store is about 10 minutes away in Franklinton.",
   },
   {
     q: "Are there waterfront homesites available?",
@@ -86,27 +102,7 @@ export default function HiddenLakePage() {
           items={[{ label: "Home", href: "/" }, { label: "Hidden Lake" }]}
         />
       </div>
-      <section className="story section">
-        <div>
-          <p className="eyebrow">The community</p>
-          <h2>What it&apos;s like to live in Hidden Lake.</h2>
-        </div>
-        <div>
-          <p>
-            Hidden Lake is a gated neighborhood of custom single-family homes in Youngsville, set
-            among wooded homesites and rolling terrain. The community is centered on a private
-            75-acre lake, and some homesites run as large as six acres.
-          </p>
-          <p>
-            Residents share a private clubhouse, a boathouse, a dock, and kayaks, so getting out on
-            the water is part of everyday life rather than a weekend drive.
-          </p>
-          <p>
-            Homes in Hidden Lake are built one at a time by a small group of custom builders. Russin
-            Homes is one of them.
-          </p>
-        </div>
-      </section>
+      <LocalStory guide={guide} />
       <section className="section section-rule">
         <div className="section-heading">
           <p className="eyebrow">Russin Homes in Hidden Lake</p>
@@ -152,6 +148,7 @@ export default function HiddenLakePage() {
           </Link>
         </div>
       </section>
+      <LocalGuide guide={guide} />
       <section className="story section section-rule">
         <div>
           <p className="eyebrow">Why a presale</p>

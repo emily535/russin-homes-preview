@@ -2559,3 +2559,92 @@ h2 {
   font-size: 14px;
   line-height: 1.5;
 }
+.local-story,
+.local-section {
+  scroll-margin-top: var(--header);
+}
+.local-section .section-heading > p:last-child {
+  max-width: 680px;
+  color: var(--muted);
+}
+.local-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+}
+.place-group {
+  margin-top: 44px;
+}
+.place-group h3 {
+  margin: 0 0 18px;
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 2.2vw, 28px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.place-intro {
+  max-width: 680px;
+  margin: -8px 0 18px;
+  color: var(--muted);
+}
+.place-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place-list li {
+  border-top: 1px solid var(--line);
+}
+.place-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 18px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.place-name {
+  font-weight: 700;
+}
+.place-name svg {
+  display: inline;
+  margin-left: 4px;
+  vertical-align: -2px;
+  color: var(--gold);
+}
+.place-list a:hover .place-name,
+.commute-table a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.place-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.place-time {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.commute-table {
+  max-width: 860px;
+}
+.commute-table a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+.local-lookup {
+  margin-top: 32px;
+}
+.community-link {
+  margin: 14px 0 0;
+}

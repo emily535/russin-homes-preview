@@ -991,6 +991,18 @@ export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Locati
         q: "Can I tour a finished Russin home in Youngsville?",
         a: "Yes. Request a private tour and Jeremy will walk you through a finished home himself, without the crowd of an open house.",
       },
+      {
+        q: "What is there to do in Youngsville?",
+        a: "Downtown Youngsville has a deli, an ice cream shop, coffee, a brewery and live music within a short walk. Luddy Park is about 2 minutes away, Hill Ridge Farms is about 4, and Joyner Park in Wake Forest is about 8.",
+      },
+      {
+        q: "How long is the commute from Youngsville to Raleigh?",
+        a: "Downtown Raleigh is about 38 minutes from downtown Youngsville with clear roads. Leaving at 7:30 on a weekday morning, Google Maps shows 35 minutes to 1 hour 25.",
+      },
+      {
+        q: "What schools serve Youngsville homes?",
+        a: "It depends on the address. Hidden Lake listings show Franklin County schools, and the Silverleaf listings on Dovefield Lane show Granville County schools. Confirm the assignment with the district.",
+      },
     ],
     image: bySlug("203-red-cardinal-court").heroImage!,
   },
@@ -1037,6 +1049,18 @@ export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Locati
         q: "Can I build in Wake Forest if I live out of state?",
         a: "Yes. Russin Homes has built for families who lived out of state during construction. Jeremy keeps buyers informed with regular updates, photos, and clear next steps.",
       },
+      {
+        q: "What is there to do in Wake Forest?",
+        a: "Downtown White Street has coffee, tapas, a brewery and a piano bar, with a farmers market on Saturdays all year. Joyner Park and the Wake Forest Reservoir trails are each about 6 minutes from downtown or less.",
+      },
+      {
+        q: "How long is the commute from Wake Forest to Raleigh?",
+        a: "Downtown Raleigh is about 34 minutes from downtown Wake Forest with clear roads. Leaving at 7:30 on a weekday morning, Google Maps shows 30 minutes to 1 hour 20.",
+      },
+      {
+        q: "What schools serve Thompson Mill Road?",
+        a: "The current listing for 7613 Thompson Mill Road shows Forest Pines Elementary, Wake Forest Middle and Wake Forest High, all in Wake County. Assignments can change, so look up the address with the district.",
+      },
     ],
     image: bySlug("6504-prescott-shore-drive").heroImage!,
   },
@@ -1050,14 +1074,42 @@ export const locations: Record<"youngsville" | "wake-forest" | "raleigh", Locati
     storyHeading: "Start with the homesite.",
     copy: "Russin Homes considers Raleigh projects where the homesite, goals, and timing align.",
     detail:
-      "No Raleigh inventory is currently advertised. Start with a direct conversation about your site and plans.",
+      "No Raleigh inventory is currently advertised. Start with a conversation about your site and plans.",
     body: [
       "Russin Homes has been building new homes across the Triangle since 2004, and Raleigh is part of that footprint. No Raleigh inventory is advertised right now, so a Raleigh build usually starts with a homesite you own or a lot you are considering.",
       "Bring the address, your goals, and your timing. Jeremy can talk through whether the site fits, what a custom plan could look like, and how a build would be scheduled. You can start from your own plan or from one of the McMillan Design plans Russin Homes uses on current presales.",
       "Russin Homes is a licensed North Carolina general contractor, License #80218, with Parade of Homes recognition across five separate years.",
     ],
+    faq: [
+      {
+        q: "Does Russin Homes build on a lot I already own in Raleigh?",
+        a: "Yes, where the homesite, goals and timing align. Bring the address and Jeremy can talk through whether the site fits and what a custom plan could look like.",
+      },
+      {
+        q: "What should I check before buying a lot in Raleigh?",
+        a: "Look up the school assignment for the exact address, and drive to work from the lot at the hour you would really leave. Then bring the address to Jeremy before you commit to a plan.",
+      },
+      {
+        q: "How long is the commute from Raleigh to Research Triangle Park?",
+        a: "From the State Capitol, Research Triangle Park is about 24 minutes with clear roads. Leaving at 7:30 on a weekday morning, Google Maps shows 24 to 40 minutes.",
+      },
+      {
+        q: "How long does it take to build?",
+        a: "A new Russin Homes build typically takes 6 to 12 months once construction starts, depending on the size of the floor plan.",
+      },
+    ],
     image: bySlug("108-red-cardinal-court").heroImage!,
   },
+};
+// The page that shows what it is like to live near a home that is still available.
+// Closed and completed homes return undefined.
+export const livingLink = (p: Project) => {
+  if (isClosed(p) || p.category === "completed") return undefined;
+  if (p.community === "Hidden Lake")
+    return { name: "Hidden Lake", href: "/communities/hidden-lake#living-here" };
+  const town = p.city?.split(",")[0];
+  const entry = Object.entries(locations).find(([, location]) => location.name === town);
+  return entry && { name: entry[1].name, href: `/locations/${entry[0]}#living-here` };
 };
 export const routes = [
   "/",
